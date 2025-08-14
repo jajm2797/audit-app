@@ -62,3 +62,57 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## API
+
+### GET /api/towers/interactive
+Returns the configuration for the interactive tower selection section.
+
+Example response:
+
+```
+{
+  "title": "Selecciona la torre",
+  "background": "#F5F5F5",
+  "image": "https://example.com/storage/towers/main.png",
+  "imageNaturalWidth": 1920,
+  "imageNaturalHeight": 1080,
+  "areas": [
+    {
+      "id": "tower_1",
+      "name": "Torre 1",
+      "shape": "polygon",
+      "coords": [[120,200],[300,150],[400,500],[180,560]],
+      "fillColor": "rgba(255,0,0,0.25)",
+      "strokeColor": "#FF0000",
+      "link": "/torres/1",
+      "tooltip": {
+        "title": "Torre 1",
+        "content": "Descripción de la Torre 1",
+        "availabilityLabel": "Disponibilidad",
+        "availability": 12
+      }
+    },
+    {
+      "id": "tower_2",
+      "name": "Torre 2",
+      "shape": "polygon",
+      "coords": [[920,220],[1100,160],[1190,520],[980,580]],
+      "fillColor": "rgba(0,0,255,0.25)",
+      "strokeColor": "#0000FF",
+      "link": "/torres/2",
+      "tooltip": {
+        "title": "Torre 2",
+        "content": "Descripción de la Torre 2",
+        "availabilityLabel": "Disponibilidad",
+        "availability": 8
+      }
+    }
+  ]
+}
+```
+
+Notes:
+- `title` is trimmed to max 40 characters on the API.
+- `coords` can be absolute pixels or normalized (0..1) depending on how you save them in the CMS.
+- `availability` is provided by a pluggable service. By default it uses `availability_override` on each area; integrate your CRM by replacing `DbAvailabilityService`.
